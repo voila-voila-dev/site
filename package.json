@@ -1,6 +1,6 @@
 {
 	"name": "@voila.dev/site",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"description": "The look of voila.dev and its project sites, as Astro components: top bar with GitHub stars, sections, catalogue tables, benchmark bars, highlighted code, calls to action, and a docs layout for MDX.",
 	"license": "MIT",
 	"type": "module",
