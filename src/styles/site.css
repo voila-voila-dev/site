@@ -1,10 +1,18 @@
 /* @voila.dev/site: the look of voila.dev and its project sites. A giant wordmark, then the work
-   as a catalogue index (rows, columns, statuses). Light only, by choice. Tokens on :root. */
+   as a catalogue index (rows, columns, statuses). Tokens on :root.
+   With @voila.dev/ui's styles/themes/voila.css imported, the tokens take its values (no accent,
+   black and white) and <Base scheme="dark"> turns the dark scheme on; without it, the site keeps
+   the paper and volt look below, light only. */
 :root{
-  --paper:#f6f6f3; --ink:#0c0c0e; --mute:#77777f; --rule:#d9d9d4; --volt:#2633ff; --volt-ink:#ffffff; --gold:#c9971c;
+  --paper:var(--background,#f6f6f3); --ink:var(--foreground,#0c0c0e); --mute:var(--muted-foreground,#77777f);
+  --rule:var(--border,#d9d9d4); --surface:var(--card,#fff);
+  --volt:var(--brand,#2633ff); --volt-ink:var(--brand-foreground,#fff); --gold:#c9971c;
+  /* The ink blocks (code, demo screens, the closing call to action): ink in light, a raised card in dark. */
+  --slab:light-dark(var(--ink),var(--surface)); --slab-ink:light-dark(var(--paper),var(--ink)); --slab-rule:light-dark(transparent,var(--rule));
   --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
   color-scheme:light;
 }
+:root.dark{color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 html{background:var(--paper)}
 body{background:var(--paper);color:var(--ink);font:15px/1.5 var(--mono);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -29,7 +37,7 @@ section{padding-block:96px 0}
 .head span{color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
 
 .me{display:grid;grid-template-columns:280px 1fr;gap:40px;padding-top:32px}
-.me img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply;max-width:100%}
+.me img{width:100%;aspect-ratio:4/5;object-fit:cover;max-width:100%}
 .me h3{font:800 clamp(40px,6vw,80px)/.9 var(--display);letter-spacing:-.05em;margin-bottom:24px}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule)}
 .facts div{padding:14px 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:2px}
@@ -51,7 +59,7 @@ section{padding-block:96px 0}
 .row .u{text-align:right}
 
 .row b.name{display:flex;align-items:center;gap:16px;min-width:0}
-.mark{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff;font:800 24px/1 var(--display);letter-spacing:-.04em;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);transition:transform .25s}
+.mark{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff;font:800 24px/1 var(--display);letter-spacing:-.04em;box-shadow:inset 0 0 0 1px light-dark(rgba(0,0,0,.06),rgba(255,255,255,.12));transition:transform .25s}
 .mark svg{width:30px;height:30px}
 .mark.full{background:none;box-shadow:none;overflow:hidden}
 .mark.full svg{width:100%;height:100%}
@@ -68,6 +76,8 @@ section{padding-block:96px 0}
 .thousand p{font:600 clamp(20px,2.4vw,30px)/1.15 var(--display);letter-spacing:-.03em;max-width:20ch;margin-bottom:20px}
 .btn{display:inline-block;padding:14px 22px;background:var(--ink);color:var(--paper);text-transform:uppercase;letter-spacing:.06em;font-size:13px}
 .btn:hover{background:var(--volt)}
+/* With no accent (voila.css), volt is the ink: dim instead. */
+.btn{transition:opacity .2s}.btn:hover{opacity:.85}
 
 footer{margin-top:120px;border-top:1px solid var(--ink);padding-block:24px 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
 :focus-visible{outline:2px solid var(--volt);outline-offset:3px}
@@ -113,11 +123,11 @@ footer{margin-top:120px;border-top:1px solid var(--ink);padding-block:24px 40px;
 .domains .row{grid-template-columns:56px 1fr 2.6fr;align-items:start}
 .domains .row b{font:600 clamp(22px,2.4vw,30px)/1.1 var(--display);letter-spacing:-.03em}
 .chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
-.chips span{padding:4px 9px;border:1px solid var(--rule);background:#fff;font-size:13px}
+.chips span{padding:4px 9px;border:1px solid var(--rule);background:var(--surface);font-size:13px}
 .domains .row:hover .chips span{border-color:var(--volt)}
-.access{margin-top:96px;background:var(--ink);color:var(--paper);padding:48px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end}
+.access{margin-top:96px;background:var(--slab);color:var(--slab-ink);border:1px solid var(--slab-rule);padding:48px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end}
 .access p{font:600 clamp(26px,3.4vw,44px)/1.05 var(--display);letter-spacing:-.04em;max-width:20ch}
-.access .btn{background:var(--paper);color:var(--ink)}
+.access .btn{background:var(--slab-ink);color:var(--slab)}
 .feat .row{grid-template-columns:56px 1fr 2fr;}
 .feat .row b{font:600 clamp(20px,2.2vw,28px)/1.1 var(--display);letter-spacing:-.03em}
 .price{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:end;padding-top:24px}
@@ -148,14 +158,14 @@ footer{margin-top:120px;border-top:1px solid var(--ink);padding-block:24px 40px;
 .prose .head{margin-bottom:16px}
 .prose p{max-width:65ch;color:var(--ink)}
 .what .btn{margin-top:8px}
-.access span.btn:hover{background:var(--paper)}
+.access span.btn:hover{background:var(--slab-ink)}
 @media (max-width:860px){.steps.three{grid-template-columns:1fr}.row.legal{grid-template-columns:1fr;gap:4px}.row.legal p{grid-column:1;grid-row:auto}}
 
 /* Logo grid and architecture blocks */
 .logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);padding-top:0}
 .logos div{display:flex;flex-direction:column;gap:10px;padding:24px 20px 24px 0;border-bottom:1px solid var(--rule)}
 .logos div:not(:nth-child(4n+1)){padding-left:20px;border-left:1px solid var(--rule)}
-.logos .mark{color:var(--ink)}
+.logos .mark{color:var(--ink);background:var(--surface)}
 .logos .mark svg{width:24px;height:24px}
 .logos div:hover .mark{transform:rotate(-6deg)}
 .logos b{font:600 24px/1 var(--display);letter-spacing:-.03em}
@@ -163,7 +173,7 @@ footer{margin-top:120px;border-top:1px solid var(--ink);padding-block:24px 40px;
 .arch .claim{font:600 clamp(26px,3vw,40px)/1.1 var(--display);letter-spacing:-.03em;max-width:22ch;margin:8px 0 32px}
 .arch-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:start;margin-bottom:24px}
 .arch .row{grid-template-columns:48px minmax(0,180px) minmax(0,1fr)}
-.code{margin:0;padding:24px;background:var(--ink);color:#f6f6f3;border-radius:16px;font:400 13px/1.7 var(--mono);overflow-x:auto;min-width:0}
+.code{margin:0;padding:24px;background:light-dark(var(--ink),var(--surface));color:#f6f6f3;border:1px solid var(--slab-rule);border-radius:16px;font:400 13px/1.7 var(--mono);overflow-x:auto;min-width:0}
 .code pre{margin:0;background:transparent!important;font:inherit;overflow-x:auto}
 .code code{font:inherit;background:none;border:0;padding:0}
 .code .c{color:#8a8a92}
@@ -176,7 +186,7 @@ footer{margin-top:120px;border-top:1px solid var(--ink);padding-block:24px 40px;
 }
 
 /* Benchmark bars, comparison tables, roadmap, video placeholders */
-code{font:inherit;background:#fff;border:1px solid var(--rule);padding:0 5px}
+code{font:inherit;background:var(--surface);border:1px solid var(--rule);padding:0 5px}
 .note{color:var(--mute);font-size:13px;max-width:80ch;margin-top:16px}
 .note a{color:var(--ink);text-decoration:underline}
 .claim.lead{padding-block:32px 8px}
@@ -201,7 +211,7 @@ code{font:inherit;background:#fff;border:1px solid var(--rule);padding:0 5px}
 .road .row:hover::before,.cmp .row:hover::before{width:0}
 .demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:24px}
 .demos figure{margin:0}
-.screen{position:relative;aspect-ratio:16/9;background:var(--ink);color:var(--paper);overflow:hidden;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px)}
+.screen{position:relative;aspect-ratio:16/9;background:var(--slab);color:var(--slab-ink);border:1px solid var(--slab-rule);overflow:hidden;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px)}
 .screen .rec{position:absolute;top:12px;left:14px;font-size:12px;letter-spacing:.08em;color:#ff4d4d;animation:blink 1.4s steps(2,start) infinite}
 .screen .tc{position:absolute;bottom:12px;right:14px;font-size:12px;opacity:.6;font-variant-numeric:tabular-nums}
 .screen .soon{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(36px,4vw,56px)/1 var(--display);letter-spacing:-.05em}
@@ -250,7 +260,7 @@ code{font:inherit;background:#fff;border:1px solid var(--rule);padding:0 5px}
 /* CTA block: headline + sub line, buttons centred */
 .access{align-items:center}
 .access p{max-width:26ch}
-.access .sub{display:block;margin-top:14px;color:#a3a3ab;font-size:15px}
+.access .sub{display:block;margin-top:14px;color:light-dark(#a3a3ab,var(--mute));font-size:15px}
 .access .btn:hover{background:var(--volt);color:var(--volt-ink)}
 /* Brand mark in the top bar */
 .brand .mark{width:26px;height:26px;border-radius:7px}
@@ -281,7 +291,7 @@ code{font:inherit;background:#fff;border:1px solid var(--rule);padding:0 5px}
 }
 /* Badges: open source, self-hosted */
 .badges{display:flex;flex-wrap:wrap;gap:8px;padding-top:32px}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--ink);border-radius:999px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;background:#fff;transition:background .2s,color .2s}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--ink);border-radius:999px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;background:var(--surface);transition:background .2s,color .2s}
 .badge i{width:8px;height:8px;border-radius:50%;background:#1fbf75}
 .badge:hover{background:var(--ink);color:var(--paper)}
 /* Built for */
@@ -307,7 +317,7 @@ code{font:inherit;background:#fff;border:1px solid var(--rule);padding:0 5px}
 .stars{display:flex;align-items:center;gap:12px}
 .stars-hint{color:var(--volt);font-size:12px}
 .stars-hint:empty{display:none}
-.stars-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);padding:6px 4px 6px 10px;background:#fff;transition:background .2s,color .2s}
+.stars-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);padding:6px 4px 6px 10px;background:var(--surface);transition:background .2s,color .2s}
 .stars-count{margin-left:6px;padding:0 8px;border-left:1px solid var(--rule);font-variant-numeric:tabular-nums}
 .stars:hover .stars-btn{background:var(--ink);color:var(--paper)}
 .top a.stars:hover{color:inherit}

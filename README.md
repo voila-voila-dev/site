@@ -1,6 +1,17 @@
 # @voila.dev/site
 
-The look of [voila.dev](https://voila.dev) and its project sites ([replay](https://replay.voila.dev), [freewheel](https://freewheel.voila.dev)), as Astro components. A giant wordmark, then the work as a catalogue: rows, columns, statuses. Light only, by choice.
+The look of [voila.dev](https://voila.dev) and its project sites ([replay](https://replay.voila.dev), [freewheel](https://freewheel.voila.dev)), as Astro components. A giant wordmark, then the work as a catalogue: rows, columns, statuses.
+
+Alone, the kit draws its paper and volt look, light only. With [`@voila.dev/ui`](https://www.npmjs.com/package/@voila.dev/ui)'s `voila.css` imported, it takes the voila.dev look instead (black and white, no accent) and `scheme="dark"` on `Base` turns the dark scheme on:
+
+```astro
+---
+import "@voila.dev/ui/styles/themes/voila.css";
+import Base from "@voila.dev/site/components/Base.astro";
+---
+
+<Base title="voila.dev" description="…" siteName="voila.dev" scheme="dark">…</Base>
+```
 
 ```sh
 bun add @voila.dev/site
@@ -30,7 +41,7 @@ import Footer from "@voila.dev/site/components/Footer.astro";
 
 | Component | What |
 | --- | --- |
-| `Base` | The page shell: meta, canonical, Open Graph, fonts, styles; `jsonLd`, a `head` slot |
+| `Base` | The page shell: meta, canonical, Open Graph, fonts, styles; `jsonLd`, a `head` slot, `scheme` |
 | `Top` | The top bar: brand (`logo` slot), links, a GitHub star counter (`repo`) or a link (`end`) |
 | `Footer` | Who made it, an email, links |
 | `Section` | A huge title on a rule, a tag on the right |

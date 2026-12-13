@@ -1,6 +1,7 @@
 ---
 // The page shell: meta, canonical, Open Graph, the two fonts, the site's styles. Extra tags
-// (icons, manifest) go in the "head" slot; `jsonLd` is printed as structured data.
+// (icons, manifest) go in the "head" slot; `jsonLd` is printed as structured data. `scheme="dark"`
+// needs @voila.dev/ui's styles/themes/voila.css, which holds both schemes.
 import "../styles/site.css";
 
 interface Props {
@@ -11,14 +12,17 @@ interface Props {
 	jsonLd?: object;
 	icon?: string;
 	themeColor?: string;
+	scheme?: "light" | "dark";
 }
 
-const { title, description, siteName, lang = "en", jsonLd, icon = "/favicon.svg", themeColor = "#0c0c0e" } = Astro.props;
+const { title, description, siteName, lang = "en", jsonLd, icon = "/favicon.svg", scheme = "light" } = Astro.props;
+// #060606 is voila.css's dark background, as the mobile kit's voilaTheme writes it in hex.
+const themeColor = Astro.props.themeColor ?? (scheme === "dark" ? "#060606" : "#0c0c0e");
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} class={scheme === "dark" ? "dark" : undefined}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
