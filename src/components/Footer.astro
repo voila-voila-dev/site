@@ -15,5 +15,5 @@ const { note, by, email, links = [] } = Astro.props;
 <footer>
 	<span>{note}{by && <> <a href={by.href}>{by.label}</a></>}</span>
 	{email && <span>{email}</span>}
-	<span>{links.map((l, i) => <>{i > 0 && " · "}<a href={l.href}>{l.label}</a></>)}</span>
+	<span>{links.map((l, i) => <>{i > 0 && " · "}<a href={l.href}>{l.label}</a></>)}<slot /></span>
 </footer>

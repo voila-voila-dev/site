@@ -41,9 +41,9 @@ import Footer from "@voila.dev/site/components/Footer.astro";
 
 | Component | What |
 | --- | --- |
-| `Base` | The page shell: meta, canonical, Open Graph, fonts, styles; `jsonLd`, a `head` slot, `scheme` |
+| `Base` | The page shell: meta, canonical, Open Graph, fonts, styles; `jsonLd`, a `head` slot, `scheme`, `image` (link preview) |
 | `Top` | The top bar: brand (`logo` slot), links, a GitHub star counter (`repo`) or a link (`end`) |
-| `Footer` | Who made it, an email, links |
+| `Footer` | Who made it, an email, links; its slot follows the links |
 | `Section` | A huge title on a rule, a tag on the right |
 | `PageHero` | The top of a sub page: title, lead, facts |
 | `Marquee` | The volt band of words |
