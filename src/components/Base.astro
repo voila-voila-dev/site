@@ -1,7 +1,8 @@
 ---
 // The page shell: meta, canonical, Open Graph, the two fonts, the site's styles. Extra tags
 // (icons, manifest) go in the "head" slot; `jsonLd` is printed as structured data. `scheme="dark"`
-// needs @voila.dev/ui's styles/themes/voila.css, which holds both schemes.
+// needs @voila.dev/ui's styles/themes/voila.css, which holds both schemes. `image` is the link preview
+// (1200×630), an absolute URL or a path on the site.
 import "../styles/site.css";
 
 interface Props {
@@ -13,12 +14,14 @@ interface Props {
 	icon?: string;
 	themeColor?: string;
 	scheme?: "light" | "dark";
+	image?: string;
 }
 
 const { title, description, siteName, lang = "en", jsonLd, icon = "/favicon.svg", scheme = "light" } = Astro.props;
 // #060606 is voila.css's dark background, as the mobile kit's voilaTheme writes it in hex.
 const themeColor = Astro.props.themeColor ?? (scheme === "dark" ? "#060606" : "#0c0c0e");
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = Astro.props.image ? new URL(Astro.props.image, Astro.site) : undefined;
 ---
 
 <!doctype html>
@@ -37,7 +40,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonical} />
-		<meta name="twitter:card" content="summary" />
+		{image && <meta property="og:image" content={image} />}
+		{image && <meta property="og:image:width" content="1200" />}
+		{image && <meta property="og:image:height" content="630" />}
+		<meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
