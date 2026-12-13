@@ -1,5 +1,11 @@
 # @voila.dev/site
 
+## 0.3.0
+
+### Minor Changes
+
+- [#5](https://github.com/voila-voila-dev/site/pull/5) [`f13094c`](https://github.com/voila-voila-dev/site/commit/f13094cb69072595df657a7ac932f1582ccbebf4) Thanks [@emilienbidet](https://github.com/emilienbidet)! - `Base` takes `image`, the link preview (Open Graph and a large Twitter card). `Footer` renders its slot after the links.
+
 ## 0.2.0
 
 ### Minor Changes
