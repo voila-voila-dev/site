@@ -1,5 +1,11 @@
 # @voila.dev/site
 
+## 0.2.0
+
+### Minor Changes
+
+- [#3](https://github.com/voila-voila-dev/site/pull/3) [`f4d0713`](https://github.com/voila-voila-dev/site/commit/f4d0713430c6f97b915b6ca290b072cbbb2e0f8e) Thanks [@emilienbidet](https://github.com/emilienbidet)! - The kit reads the tokens of `@voila.dev/ui`'s `voila.css` when a site imports it, and `Base` takes `scheme="dark"`. Without `voila.css`, a site looks as before.
+
 ## 0.1.1
 
 ### Patch Changes
